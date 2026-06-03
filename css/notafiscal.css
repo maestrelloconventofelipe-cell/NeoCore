@@ -1,0 +1,464 @@
+/* ============================================================
+   NeoCore — Nota Fiscal Eletrônica (Demonstrativa)
+   Layout A4 · imprimível
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --nf-primary:  #1D4ED8;
+  --nf-border:   #CBD5E1;
+  --nf-bg-sec:   #F8FAFC;
+  --nf-text:     #0F172A;
+  --nf-text-sec: #475569;
+  --nf-fed:      #1D4ED8;
+  --nf-est:      #059669;
+  --nf-mun:      #7C3AED;
+  --nf-tot:      #DC2626;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: #E2E8F0;
+  color: var(--nf-text);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+/* ── Barra de ações ────────────────────────────────────────── */
+.nf-actions {
+  max-width: 900px;
+  margin: 1.5rem auto .75rem;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+
+.nf-btn-back {
+  color: var(--nf-primary);
+  text-decoration: none;
+  font-size: .85rem;
+  font-weight: 600;
+  padding: .45rem .9rem;
+  border: 1.5px solid var(--nf-primary);
+  border-radius: 6px;
+  background: #fff;
+  transition: background .15s;
+}
+.nf-btn-back:hover { background: #EFF6FF; }
+
+.nf-btn-print {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .45rem 1.1rem;
+  background: var(--nf-primary);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: .85rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-left: auto;
+  transition: background .15s;
+}
+.nf-btn-print:hover { background: #1E40AF; }
+
+/* ── Documento ─────────────────────────────────────────────── */
+.nf-doc {
+  max-width: 900px;
+  margin: 0 auto 2.5rem;
+  background: #fff;
+  border: 1px solid var(--nf-border);
+  box-shadow: 0 4px 24px rgba(15,23,42,.1);
+}
+
+/* ── Cabeçalho ─────────────────────────────────────────────── */
+.nf-cabecalho {
+  display: flex;
+  gap: 0;
+  border-bottom: 2px solid var(--nf-primary);
+}
+
+.nf-emitente {
+  flex: 1;
+  padding: 1rem 1.25rem;
+  border-right: 1px solid var(--nf-border);
+}
+
+.nf-emit-logo {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: .5rem;
+}
+.nf-emit-logo svg {
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg, #4338CA, #7C3AED);
+  border-radius: 8px;
+  padding: 4px;
+  flex-shrink: 0;
+}
+.nf-emit-logo span {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--nf-primary);
+  letter-spacing: -.3px;
+}
+.nf-emit-nome {
+  font-size: .82rem;
+  font-weight: 700;
+  color: var(--nf-text);
+  margin-bottom: .2rem;
+}
+.nf-emit-dado {
+  font-size: .77rem;
+  color: var(--nf-text-sec);
+  line-height: 1.6;
+}
+
+.nf-identificacao {
+  width: 280px;
+  flex-shrink: 0;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(135deg, #EFF6FF, #F5F3FF);
+}
+
+.nf-tipo-doc {
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--nf-text-sec);
+  margin-bottom: .35rem;
+}
+.nf-numero-nf {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--nf-primary);
+  margin-bottom: .25rem;
+}
+.nf-data-emissao {
+  font-size: .78rem;
+  color: var(--nf-text-sec);
+  margin-bottom: .6rem;
+}
+.nf-badge-demo {
+  display: inline-block;
+  background: #FEF2F2;
+  color: #DC2626;
+  border: 1px solid #FECACA;
+  border-radius: 6px;
+  padding: .3rem .6rem;
+  font-size: .65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+/* ── Blocos genéricos ──────────────────────────────────────── */
+.nf-bloco {
+  border-bottom: 1px solid var(--nf-border);
+}
+
+.nf-bloco-titulo {
+  background: var(--nf-primary);
+  color: #fff;
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: .3rem .75rem;
+}
+
+/* ── Destinatário ──────────────────────────────────────────── */
+.nf-dest-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  padding: .5rem .75rem .6rem;
+}
+.nf-dest-campo {
+  min-width: 200px;
+  flex: 1;
+  padding: .25rem .4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.nf-dest-nome { flex: 2; min-width: 280px; }
+.nf-dest-end  { flex: 100%; }
+
+.nf-label {
+  font-size: .62rem;
+  font-weight: 700;
+  color: var(--nf-text-sec);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+.nf-valor {
+  font-size: .82rem;
+  color: var(--nf-text);
+}
+.nf-status-pago {
+  color: #059669;
+  font-weight: 700;
+}
+
+/* ── Tabela de itens ───────────────────────────────────────── */
+.nf-tabela-itens {
+  width: 100%;
+  border-collapse: collapse;
+}
+.nf-tabela-itens thead th {
+  background: var(--nf-bg-sec);
+  color: var(--nf-text-sec);
+  font-size: .65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+  padding: .3rem .5rem;
+  border-bottom: 1px solid var(--nf-border);
+  text-align: left;
+}
+.nf-th-val  { text-align: right; }
+.nf-th-num  { text-align: center; width: 32px; }
+.nf-th-desc { width: auto; }
+
+.nf-tr-item td {
+  padding: .4rem .5rem .2rem;
+  vertical-align: top;
+  border-top: 1px solid var(--nf-border);
+}
+.nf-tr-item:first-of-type td { border-top: none; }
+.nf-td-num    { text-align: center; color: var(--nf-text-sec); font-size: .8rem; }
+.nf-td-val    { text-align: right;  font-weight: 600; white-space: nowrap; }
+.nf-td-vltotal{ color: var(--nf-primary); }
+.nf-td-origem { font-size: .78rem; color: var(--nf-text-sec); }
+.nf-item-nome { font-weight: 600; font-size: .85rem; }
+.nf-item-modelo{ font-size: .75rem; color: var(--nf-text-sec); margin-top: 1px; }
+
+/* Badges NCM / CEST */
+.nf-badge-ncm {
+  display: inline-block;
+  background: #EFF6FF;
+  color: var(--nf-primary);
+  border: 1px solid #BFDBFE;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: .7rem;
+  font-weight: 700;
+  font-family: monospace;
+  white-space: nowrap;
+}
+.nf-badge-cest {
+  display: inline-block;
+  background: #ECFDF5;
+  color: #059669;
+  border: 1px solid #A7F3D0;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: .7rem;
+  font-weight: 700;
+  font-family: monospace;
+  white-space: nowrap;
+}
+.nf-na { color: var(--nf-text-sec); font-size: .78rem; }
+
+/* Linha de tributos por item */
+.nf-tr-trib td {
+  padding: .2rem .5rem .55rem;
+  vertical-align: top;
+}
+
+.nf-trib-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  align-items: flex-start;
+}
+
+.nf-trib-cel {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--nf-bg-sec);
+  border-radius: 5px;
+  padding: .3rem .5rem;
+  min-width: 130px;
+  flex: 1;
+  border-left: 3px solid transparent;
+}
+.nf-trib-fed   { border-color: var(--nf-fed); }
+.nf-trib-est   { border-color: var(--nf-est); }
+.nf-trib-mun   { border-color: var(--nf-mun); }
+.nf-trib-total-item { border-color: var(--nf-tot); }
+
+.nf-trib-esfera {
+  font-size: .65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--nf-text-sec);
+  letter-spacing: .5px;
+}
+.nf-trib-fed   .nf-trib-esfera { color: var(--nf-fed); }
+.nf-trib-est   .nf-trib-esfera { color: var(--nf-est); }
+.nf-trib-mun   .nf-trib-esfera { color: var(--nf-mun); }
+.nf-trib-total-item .nf-trib-esfera { color: var(--nf-tot); }
+
+.nf-trib-desc { font-size: .68rem; color: var(--nf-text-sec); }
+.nf-trib-aliq { font-size: .8rem;  font-weight: 700; color: var(--nf-text); }
+.nf-trib-vl   { font-size: .78rem; color: var(--nf-text); }
+.nf-trib-vl-dest { color: var(--nf-tot); font-weight: 700; }
+
+.nf-trib-cest-nota {
+  flex: 100%;
+  font-size: .7rem;
+  color: #059669;
+  background: #ECFDF5;
+  border: 1px solid #A7F3D0;
+  border-radius: 4px;
+  padding: .3rem .5rem;
+  margin-top: .1rem;
+}
+
+/* ── Cálculo dos Impostos ──────────────────────────────────── */
+.nf-bloco-impostos { }
+
+.nf-impostos-grid {
+  display: flex;
+  padding: .6rem .75rem;
+  gap: .5rem;
+}
+
+.nf-imp-cel {
+  flex: 1;
+  background: var(--nf-bg-sec);
+  border-radius: 6px;
+  padding: .5rem .75rem;
+  border-top: 3px solid transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.nf-imp-cel:nth-child(1) { border-color: var(--nf-fed); }
+.nf-imp-cel.nf-imp-est   { border-color: var(--nf-est); }
+.nf-imp-cel.nf-imp-mun   { border-color: var(--nf-mun); }
+.nf-imp-cel.nf-imp-total { border-color: var(--nf-tot); background: #FFF5F5; }
+
+.nf-imp-esfera {
+  font-size: .65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color: var(--nf-text-sec);
+}
+.nf-imp-cel:nth-child(1) .nf-imp-esfera { color: var(--nf-fed); }
+.nf-imp-est  .nf-imp-esfera { color: var(--nf-est); }
+.nf-imp-mun  .nf-imp-esfera { color: var(--nf-mun); }
+.nf-imp-total .nf-imp-esfera{ color: var(--nf-tot); }
+
+.nf-imp-tributos { font-size: .7rem; color: var(--nf-text-sec); }
+.nf-imp-valor    { font-size: 1rem; font-weight: 700; color: var(--nf-text); margin-top: .1rem; }
+.nf-imp-valor-dest { color: var(--nf-tot); font-size: 1.1rem; }
+
+/* ── Totais ────────────────────────────────────────────────── */
+.nf-bloco-totais { }
+
+.nf-totais {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: .5rem .75rem;
+  gap: .2rem;
+}
+.nf-totais-linha {
+  display: flex;
+  gap: 2rem;
+  font-size: .82rem;
+}
+.nf-totais-linha span:first-child { color: var(--nf-text-sec); min-width: 220px; text-align: right; }
+.nf-totais-linha span:last-child  { font-weight: 600; min-width: 110px; text-align: right; }
+.nf-totais-trib span { color: var(--nf-tot) !important; }
+.nf-totais-final {
+  margin-top: .2rem;
+  padding-top: .35rem;
+  border-top: 2px solid var(--nf-border);
+}
+.nf-totais-final span:first-child { font-weight: 800 !important; color: var(--nf-text) !important; font-size: .88rem; }
+.nf-totais-final span:last-child  { font-weight: 800; font-size: 1.05rem; color: var(--nf-primary); }
+
+/* ── Transparência ─────────────────────────────────────────── */
+.nf-transparencia {
+  background: #FFFBEB;
+  border-bottom: 1px solid #FDE68A;
+}
+.nf-transparencia .nf-bloco-titulo {
+  background: #D97706;
+}
+.nf-transparencia p {
+  padding: .45rem .75rem .2rem;
+  font-size: .78rem;
+  color: var(--nf-text);
+  line-height: 1.6;
+}
+.nf-trans-ncm {
+  padding-bottom: .45rem !important;
+  color: var(--nf-text-sec) !important;
+  font-size: .73rem !important;
+}
+
+/* ── Rodapé ────────────────────────────────────────────────── */
+.nf-rodape {
+  background: var(--nf-bg-sec);
+  padding: .5rem .75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.nf-rodape div {
+  font-size: .68rem;
+  color: var(--nf-text-sec);
+  text-align: center;
+}
+.nf-rodape div:first-child { font-weight: 700; color: var(--nf-text); }
+
+/* ══════════════════════════════════════════════════════════
+   IMPRESSÃO
+══════════════════════════════════════════════════════════ */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 1cm 1.2cm;
+  }
+
+  body { background: #fff !important; }
+  .no-print { display: none !important; }
+
+  .nf-doc {
+    max-width: 100%;
+    box-shadow: none !important;
+    border: 1px solid #999;
+  }
+
+  .nf-trib-cel,
+  .nf-imp-cel { break-inside: avoid; }
+
+  .nf-tr-item,
+  .nf-tr-trib  { break-inside: avoid; }
+}
+
+/* ── Responsividade (tela pequena) ────────────────────────── */
+@media (max-width: 680px) {
+  .nf-cabecalho   { flex-direction: column; }
+  .nf-identificacao { width: 100%; border-top: 1px solid var(--nf-border); }
+  .nf-impostos-grid { flex-wrap: wrap; }
+  .nf-imp-cel     { min-width: 130px; }
+  .nf-trib-cel    { min-width: 100px; }
+}
